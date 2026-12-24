@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compress, resize and convert images online for free with ImageFit. Easy-to-use image tools for JPG, PNG and WebP. Fast and secure.">
+    <title>Free Image Compressor, Resizer & Converter | ImageFit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">Image<span>Fit</span></a>
+
+        <nav>
+            <a href="#tools">Image Tools</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="tag">FREE ONLINE IMAGE TOOLS</span>
+
+            <h1>Free Online Image Tools<br>
+    <span>Compress, Resize & Convert Images.</span>
+</h1>
+
+           <p>
+    Use our free online image compressor, image resizer
+    and image converter to prepare JPG, PNG and WebP images.
+    No software installation required.
+</p>
+
+            <a href="#tools" class="main-button">
+                Explore Image Tools
+            </a>
+        </section>
+
+        <section class="tools-section" id="tools">
+            <h2>Our Image Tools</h2>
+            <p>Everything you need to prepare your images.</p>
+
+            <div class="tools-grid">
+
+                <article class="tool-card">
+                    <div class="tool-icon">📉</div>
+                    <h3>Image Compressor</h3>
+                    <p>Reduce image file size to your desired KB.</p>
+                    <a href="#compressor">Use Tool →</a>
+                </article>
+
+                <article class="tool-card">
+                    <div class="tool-icon">📐</div>
+                    <h3>Image Resizer</h3>
+                    <p>Resize images to exact width and height.</p>
+                    <a href="#resizer">Use Tool →</a>
+                </article>
+
+                <article class="tool-card">
+                    <div class="tool-icon">🔄</div>
+                    <h3>Image Converter</h3>
+                    <p>Convert JPG, PNG and WebP formats.</p>
+                    <a href="#converter">Use Tool →</a>
+                </article>
+
+            </div>
+        </section>
+
+<section class="compressor-section" id="compressor">
+
+    <h2>Free Image Compressor</h2>
+    <p>Compress your image to your desired file size.</p>
+
+    <div class="compressor-box">
+
+        <label for="imageInput" class="upload-area">
+            <span>📁</span>
+            <strong>Choose an Image</strong>
+            <small>JPG, PNG or WebP</small>
+        </label>
+
+        <input
+            type="file"
+            id="imageInput"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <div id="imageDetails"></div>
+<<div style="position:relative; display:none; width:fit-content; margin:15px auto;" id="previewWrapper">
+
+    <button id="removeImageBtn" type="button"
+        style="position:absolute; top:5px; right:5px; background:#000000 color:white; border:none; border-radius:50%; width:30px; height:30px; font-size:20px; cursor:pointer;">
+        ×
+    </button>
+
+    <img
+        id="imagePreview"
+        src=""
+        alt="Selected Image Preview"
+        style="display:block; max-width:100%; max-height:250px; border-radius:10px;"
+    >
+
+</div>
+        <div class="size-control">
+            <label for="targetSize">Target File Size (KB)</label>
+            <input
+                type="number"
+                id="targetSize"
+                value="100"
+                min="1"
+            >
+        </div>
+
+        <button id="compressBtn" class="main-button">
+            Compress Image
+        </button>
+
+        <p id="compressStatus"></p>
+
+        <a id="downloadBtn" style="display:none">
+            Download Compressed Image
+        </a>
+
+    </div>
+
+</section>
+
+<section class="resizer-section" id="resizer">
+
+    <h2>Free Image Resizer</h2>
+    <p>Resize your images to exact dimensions.</p>
+
+    <div class="resizer-box">
+
+        <label for="resizeInput" class="upload-area">
+            <span>📐</span>
+            <strong>Choose an Image</strong>
+            <small>JPG, PNG or WebP</small>
+        </label>
+
+        <input
+            type="file"
+            id="resizeInput"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <div id="resizeDetails"></div>
+
+        <div class="dimension-control">
+            <div>
+                <label for="resizeWidth">Width (px)</label>
+                <input type="number" id="resizeWidth" min="1">
+            </div>
+
+            <div>
+                <label for="resizeHeight">Height (px)</label>
+                <input type="number" id="resizeHeight" min="1">
+            </div>
+        </div>
+
+        <label class="ratio-control">
+            <input type="checkbox" id="lockRatio" checked>
+            Maintain Aspect Ratio
+        </label>
+
+        <button id="resizeBtn" class="main-button">
+            Resize Image
+        </button>
+
+        <p id="resizeStatus"></p>
+
+        <a id="resizeDownload" style="display:none">
+            Download Resized Image
+        </a>
+
+    </div>
+
+</section>
+
+<section class="converter-section" id="converter">
+
+    <h2>Free Image Converter</h2>
+    <p>Convert your images into different formats.</p>
+
+    <div class="converter-box">
+
+        <label for="convertInput" class="upload-area">
+            <span>🔄</span>
+            <strong>Choose an Image</strong>
+            <small>JPG, PNG or WebP</small>
+        </label>
+
+        <input
+            type="file"
+            id="convertInput"
+            accept="image/jpeg,image/png,image/webp"
+        >
+
+        <div id="convertDetails"></div>
+
+        <div class="format-control">
+            <label for="outputFormat">Select Output Format</label>
+
+            <select id="outputFormat">
+                <option value="image/jpeg">JPG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+            </select>
+        </div>
+
+        <button id="convertBtn" class="main-button">
+            Convert Image
+        </button>
+
+        <p id="convertStatus"></p>
+
+        <a id="convertDownload" style="display:none">
+            Download Converted Image
+        </a>
+
+    </div>
+
+</section>
+
+        <section class="about-section" id="about">
+            <h2>Simple. Free. Secure.</h2>
+            <p>
+                Prepare your images without complicated software.
+                Your images will be processed directly in your browser.
+            </p>
+        </section>
+    </main>
+<footer>
+    <p>© 2026 ImageFit. All rights reserved.</p>
+
+    <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+    <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </div>
+</footer>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
