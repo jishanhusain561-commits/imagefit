@@ -91,7 +91,7 @@
 <<div style="position:relative; display:none; width:fit-content; margin:15px auto;" id="previewWrapper">
 
     <button id="removeImageBtn" type="button"
-        style="position:absolute; top:5px; right:5px; background:#000000 color:white; border:none; border-radius:50%; width:30px; height:30px; font-size:20px; cursor:pointer;">
+        style="position:absolute; top:5px; right:5px;background:#000000; color:white; border:none; border-radius:50%; width:30px; height:30px; font-size:20px; cursor:pointer;">
         ×
     </button>
 
@@ -113,7 +113,7 @@
             >
         </div>
 
-        <button id="compressBtn" class="main-button">
+       <button id="compressBtn" class="main-button" style="background:#000000;">
             Compress Image
         </button>
 
@@ -147,7 +147,21 @@
         >
 
         <div id="resizeDetails"></div>
+<div id="resizePreviewWrapper" style="position:relative; display:none; width:fit-content; max-width:100%; margin:15px auto;">
 
+    <button id="removeResizeImage" type="button"
+        style="position:absolute; top:5px; right:5px; background:#172033; color:white; border:none; border-radius:50%; width:24px; height:24px; font-size:16px; cursor:pointer; z-index:2;">
+        ×
+    </button>
+
+    <img
+        id="resizePreview"
+        src=""
+        alt="Selected Image Preview"
+        style="display:block; max-width:100%; width:auto; max-height:300px; border-radius:10px;"
+    >
+
+</div>
         <div class="dimension-control">
             <div>
                 <label for="resizeWidth">Width (px)</label>
@@ -199,7 +213,21 @@
         >
 
         <div id="convertDetails"></div>
+<div id="convertPreviewWrapper" style="position:relative; display:none; width:fit-content; max-width:100%; margin:15px auto;">
 
+    <button id="removeConvertImage" type="button"
+        style="position:absolute; top:5px; right:5px; background:#000000; color:white; border:none; border-radius:50%; width:24px; height:24px; font-size:16px; cursor:pointer; z-index:2;">
+        &times;
+    </button>
+
+    <img
+        id="convertPreview"
+        src=""
+        alt="Selected Image Preview"
+        style="display:block; max-width:100%; width:auto; max-height:300px; margin:auto; border-radius:10px;"
+    >
+
+</div>
         <div class="format-control">
             <label for="outputFormat">Select Output Format</label>
 

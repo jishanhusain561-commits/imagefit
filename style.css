@@ -102,7 +102,13 @@ nav a {
     background: #254bc0;
     transform: translateY(-2px);
 }
+#compressBtn {
+    background: #000000;
+}
 
+#compressBtn:hover {
+    background: #222222;
+}
 /* TOOLS SECTION */
 
 .tools-section {
@@ -541,4 +547,20 @@ footer {
 .footer-links a:hover {
     color: #ffffff;
     text-decoration: underline;
+}
+#previewWrapper {
+    display: none;
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 15px auto;
+}
+
+#imagePreview {
+    display: block;
+    max-width: 100%;
+    max-height: 250px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
 }

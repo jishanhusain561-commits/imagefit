@@ -11,7 +11,7 @@ const downloadBtn = document.getElementById("downloadBtn");
 
 let selectedImage = null;
 let compressedUrl = null;
-
+let previewUrl = null;
 // Select image
 imageInput.addEventListener("change", function () {
     const file = this.files[0];
@@ -167,6 +167,9 @@ compressBtn.addEventListener("click", async function () {
 });
 
 const resizeInput = document.getElementById("resizeInput");
+const resizePreviewWrapper = document.getElementById("resizePreviewWrapper");
+const removeResizeImage = document.getElementById("removeResizeImage");
+const resizePreview = document.getElementById("resizePreview");
 const resizeWidth = document.getElementById("resizeWidth");
 const resizeHeight = document.getElementById("resizeHeight");
 const lockRatio = document.getElementById("lockRatio");
@@ -215,6 +218,9 @@ resizeInput.addEventListener("change", function () {
 
 resizeSourceUrl = URL.createObjectURL(file);
 resizeImage.src = resizeSourceUrl;
+resizePreview.src = resizeSourceUrl;
+resizePreview.style.display = "block";  
+resizePreviewWrapper.style.display = "block";
 });
 
 // Maintain aspect ratio
@@ -306,19 +312,29 @@ const convertInput = document.getElementById("convertInput");
 const outputFormat = document.getElementById("outputFormat");
 const convertBtn = document.getElementById("convertBtn");
 const convertDetails = document.getElementById("convertDetails");
+const convertPreview = document.getElementById("convertPreview");
+const convertPreviewWrapper = document.getElementById("convertPreviewWrapper");
+const removeConvertImage = document.getElementById("removeConvertImage");
 const convertStatus = document.getElementById("convertStatus");
 const convertDownload = document.getElementById("convertDownload");
 
 let convertImage = null;
 let convertedUrl = null;
 let convertSourceUrl = null;
+let convertPreviewUrl = null;
 // Select image
 convertInput.addEventListener("change", function () {
 
     const file = this.files[0];
 
     if (!file) return;
+if (convertPreviewUrl) {
+    URL.revokeObjectURL(convertPreviewUrl);
+}
 
+convertPreviewUrl = URL.createObjectURL(file);
+convertPreview.src = convertPreviewUrl;
+convertPreviewWrapper.style.display = "block";
     convertImage = new Image();
 
     convertImage.onload = function () {
@@ -434,4 +450,52 @@ previewWrapper.style.display = "none";
         URL.revokeObjectURL(compressedUrl);
         compressedUrl = null;
     }
+});
+removeConvertImage.addEventListener("click", function () {
+    convertInput.value = "";
+    convertImage = null;
+
+    convertPreview.src = "";
+    convertPreviewWrapper.style.display = "none";
+
+    convertDetails.textContent = "";
+    convertStatus.textContent = "";
+
+    convertDownload.style.display = "none";
+
+    if (convertedUrl) {
+        URL.revokeObjectURL(convertedUrl);
+        convertedUrl = null;
+    }
+
+    if (convertPreviewUrl) {
+        URL.revokeObjectURL(convertPreviewUrl);
+        convertPreviewUrl = null;
+    }
+});
+removeResizeImage.addEventListener("click", function () {
+    resizeInput.value = "";
+    resizeImage = null;
+
+    resizePreview.src = "";
+    resizePreviewWrapper.style.display = "none";
+
+    resizeWidth.value = "";
+    resizeHeight.value = "";
+    resizeDetails.textContent = "";
+    resizeStatus.textContent = "";
+
+    resizeDownload.style.display = "none";
+
+    if (resizedUrl) {
+        URL.revokeObjectURL(resizedUrl);
+        resizedUrl = null;
+    }
+
+    if (resizeSourceUrl) {
+        URL.revokeObjectURL(resizeSourceUrl);
+        resizeSourceUrl = null;
+    }
+
+    originalRatio = 1;
 });
