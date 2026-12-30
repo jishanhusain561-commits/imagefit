@@ -5,3 +5,28 @@
 @media(max-width:680px){.wrap{width:min(var(--max),calc(100% - 28px))}.header-inner{min-height:68px;align-items:flex-start;padding:14px 0;flex-direction:column;gap:9px}.logo{font-size:23px}.main-nav{gap:10px 17px}.main-nav a{font-size:13px}.hero{padding:62px 0 55px}.section{padding:54px 0}.tool-grid,.feature-grid,.steps{grid-template-columns:1fr}.tool-card{min-height:0}.tool-panel{padding:20px}.control-grid{gap:10px}.trust-row{gap:10px 16px}.footer-inner{flex-direction:column}.legal-shell{padding:25px 0 45px}}
 @media(max-width:390px){.control-grid{grid-template-columns:1fr}.hero-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* Editorial guides */
+.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.guide-card{display:flex;flex-direction:column;gap:10px;padding:26px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 24px rgba(30,48,90,.035)}
+.guide-kicker{color:var(--teal);font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.guide-card h2,.guide-card h3{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.guide-card p{margin:0;color:var(--muted);font-size:14px}
+.guide-card .text-link{margin-top:8px}
+.guide-hub-link{text-align:center;margin:25px 0 0;font-weight:750}
+.guide-hero{padding-bottom:22px}
+.guide-article{padding:10px 0 24px}
+.guide-prose{max-width:920px;margin:0 auto;padding:clamp(22px,4vw,42px)}
+.guide-prose .guide-lede{font-size:18px;line-height:1.75;color:#35445e}
+.guide-prose h2{margin-top:34px;padding-top:8px}
+.guide-prose li{margin:9px 0;color:#5e6b82}
+.guide-steps{padding-left:24px}
+.related-guide{margin:0 0 20px}
+.guide-next{padding:8px 0 65px}
+.table-wrap{overflow-x:auto;margin:18px 0}
+.comparison-table{width:100%;border-collapse:collapse;font-size:14px}
+.comparison-table th,.comparison-table td{padding:12px 14px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.comparison-table th{background:#f3f6ff;color:var(--ink)}
+@media(max-width:800px){.guide-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.guide-grid{grid-template-columns:1fr}.guide-prose .guide-lede{font-size:16px}.comparison-table{min-width:540px}}
